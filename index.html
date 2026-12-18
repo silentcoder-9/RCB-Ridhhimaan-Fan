@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Ee Sala Cup Namde!</title>
+<style>
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #1a0000 0%, #4a0404 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Initial RCB Bait Screen */
+  #bait-container {
+    text-align: center;
+    background: #141414;
+    border: 2px solid #d4af37;
+    padding: 32px 24px;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(212, 175, 55, 0.25);
+    width: 88%;
+    max-width: 350px;
+  }
+  .trophy-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+  #bait-container h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  #bait-container p {
+    margin: 0 0 24px;
+    font-size: 15px;
+    color: #f2f2f7;
+    line-height: 1.45;
+  }
+  .action-btn {
+    background: linear-gradient(90deg, #d81920 0%, #a30b11 100%);
+    color: #ffffff;
+    border: 1px solid #d4af37;
+    padding: 15px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    width: 100%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(216, 25, 32, 0.4);
+    transition: transform 0.1s;
+  }
+  .action-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Fake Phone Pop-up Styling */
+  .fake-popup {
+    position: fixed;
+    width: 275px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0,0,0,0.1);
+    text-align: center;
+    overflow: hidden;
+    /* Faster pop-in animation (0.08s instead of 0.18s) */
+    animation: popIn 0.08s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    z-index: 9999;
+  }
+
+  .popup-content {
+    padding: 18px 16px 14px;
+  }
+  .popup-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: #000;
+    margin: 0 0 6px;
+  }
+  .popup-msg {
+    font-size: 13px;
+    color: #333;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .popup-actions {
+    display: flex;
+    border-top: 1px solid rgba(60, 60, 67, 0.2);
+  }
+  .popup-btn {
+    flex: 1;
+    padding: 11px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #007aff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .popup-btn:first-child {
+    border-right: 1px solid rgba(60, 60, 67, 0.2);
+    font-weight: 400;
+  }
+  .popup-btn.danger {
+    color: #d81920;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(1.25); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* End Screen */
+  #end-message {
+    display: none;
+    text-align: center;
+    padding: 25px;
+    color: white;
+  }
+  #end-message h1 {
+    font-size: 30px;
+    color: #d4af37;
+    margin-bottom: 8px;
+  }
+  #end-message p {
+    font-size: 16px;
+    color: #e5e5ea;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Initial screen the user sees -->
+  <div id="bait-container">
+    <div class="trophy-icon">🏆</div>
+    <h2>Ee Sala Cup Namde!</h2>
+    <p>If you want to let <strong>RCB</strong> get the cup, click on this button right now!</p>
+    <button id="trigger-btn" class="action-btn">Let RCB Win The Cup 🏆</button>
+  </div>
+
+  <!-- Screen shown after 20 seconds -->
+  <div id="end-message">
+    <h1>😂 Gotcha!</h1>
+    <p>Relax, your phone is completely fine. Play Bold!</p>
+    <button class="action-btn" onclick="location.reload()" style="margin-top:20px; width:auto; padding: 12px 24px;">Replay Prank</button>
+  </div>
+
+<script>
+  const messages = [
+    { title: "⚠️ Trophy Overload", msg: "System cannot handle this much celebration! Error 404.", btn1: "Wait", btn2: "Celebrate" },
+    { title: "🔥 Server Overheating", msg: "Chinnaswamy stadium noise levels exceeded 140dB!", btn1: "Mute", btn2: "Play Bold" },
+    { title: "🧮 Calculator Error", msg: "Net Run Rate calculator has stopped working.", btn1: "Ignore", btn2: "Recalculate" },
+    { title: "🔋 Battery Warning", msg: "Phone temperature is critically high (49°C).", btn1: "Dismiss", btn2: "Cool Down" },
+    { title: "📡 Heartbeat Alert", msg: "RCB fan heart rate detected at 180 BPM!", btn1: "Calm Down", btn2: "Scream" },
+    { title: "🔄 System UI Error", msg: "Process com.rcb.cup.namde isn't responding.", btn1: "Wait", btn2: "Force Win" },
+    { title: "⚠️ Storage Almost Full", msg: "10,000+ celebration memes downloading to gallery...", btn1: "Cancel", btn2: "Download" },
+    { title: "⚡ High CPU Usage", msg: "Loading Trophy.exe... Please do not turn off your phone.", btn1: "OK", btn2: "Boost" }
+  ];
+
+  const triggerBtn = document.getElementById('trigger-btn');
+  const baitContainer = document.getElementById('bait-container');
+  const endMessage = document.getElementById('end-message');
+
+  let spawnInterval;
+  let popupList = [];
+
+  function createPopup() {
+    const data = messages[Math.floor(Math.random() * messages.length)];
+    const popup = document.createElement('div');
+    popup.className = 'fake-popup';
+
+    // Keep pop-ups inside screen boundaries
+    const maxX = Math.max(10, window.innerWidth - 285);
+    const maxY = Math.max(10, window.innerHeight - 155);
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    popup.style.left = randomX + 'px';
+    popup.style.top = randomY + 'px';
+
+    popup.innerHTML = `
+      <div class="popup-content">
+        <div class="popup-title">${data.title}</div>
+        <div class="popup-msg">${data.msg}</div>
+      </div>
+      <div class="popup-actions">
+        <button class="popup-btn">${data.btn1}</button>
+        <button class="popup-btn danger">${data.btn2}</button>
+      </div>
+    `;
+
+    // Tapping any button on a pop-up spawns three more for extra chaos
+    popup.querySelectorAll('.popup-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        createPopup();
+        createPopup();
+        createPopup();
+      });
+    });
+
+    document.body.appendChild(popup);
+    popupList.push(popup);
+
+    // Subtle vibration on supported mobile devices
+    if (navigator.vibrate) {
+      navigator.vibrate(40);
+    }
+  }
+
+  triggerBtn.addEventListener('click', () => {
+    baitContainer.style.display = 'none';
+
+    // Spawn first pop-up immediately
+    createPopup();
+
+    // Spawn a new pop-up every 75 milliseconds (~3x faster)
+    spawnInterval = setInterval(createPopup, 75);
+
+    // Stop and clean up everything after 20 seconds (20,000 ms)
+    setTimeout(() => {
+      clearInterval(spawnInterval);
+      popupList.forEach(p => p.remove());
+      popupList = [];
+      endMessage.style.display = 'block';
+    }, 20000);
+  });
+</script>
+
+</body>
+</html>
